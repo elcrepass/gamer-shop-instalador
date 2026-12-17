@@ -1,0 +1,99 @@
+@font-face { font-family: 'Barlow'; font-weight: 500; font-display: swap; src: url('fuentes/barlow-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow'; font-weight: 700; font-display: swap; src: url('fuentes/barlow-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Krona One'; font-display: swap; src: url('fuentes/krona-one-latin-400-normal.woff2') format('woff2'); }
+
+/* El afiche de la tienda: negro, cuñas naranjas en dos esquinas e invasores en contorno verde. */
+:root {
+  --naranja: #F37021;
+  --oro: #FBB03B;
+  --rojo: #EF4A55;
+  --suave: #C9C4BD;
+  --titulo: 'Krona One', 'Arial Black', sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; }
+html { background: #000; }
+body { color: #FFF; font: 500 1.125rem/1.5 'Barlow', 'Segoe UI', Roboto, sans-serif; }
+
+main {
+  --k: 1;
+  --cuna: transparent 0 calc(4.2rem * var(--k)), #000 0 calc(4.6rem * var(--k)), transparent 0;
+  --brillo: var(--oro), var(--naranja) calc(6.6rem * var(--k)), transparent 0;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  width: min(46rem, 100%);
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: 7.4rem 2.6rem 2.4rem;
+  background:
+    linear-gradient(225deg, var(--cuna)) top right / 16rem 16rem no-repeat,
+    linear-gradient(225deg, var(--brillo)) top right / 16rem 16rem no-repeat,
+    linear-gradient(45deg, var(--cuna)) bottom left / 16rem 16rem no-repeat,
+    linear-gradient(45deg, var(--brillo)) bottom left / 16rem 16rem no-repeat;
+}
+.invasor { position: absolute; z-index: -1; width: 7.5rem; fill: none; stroke: #2F7A2B; stroke-width: .28; }
+.invasor:nth-of-type(1) { left: 1rem; top: .8rem; transform: rotate(-14deg); }
+.invasor:nth-of-type(2) { left: 9.6rem; top: .5rem; width: 6rem; transform: rotate(12deg); }
+.invasor:nth-of-type(3) { right: -2.8rem; bottom: 10.8rem; transform: rotate(-12deg); }
+.invasor:nth-of-type(4) { right: 22.5rem; bottom: -.6rem; width: 6rem; transform: rotate(-10deg); }
+
+header { text-align: center; }
+h1 { display: inline-flex; flex-direction: column; align-items: flex-start; font: 400 1.6rem/1 var(--titulo); }
+h1 b {
+  font-weight: 400;
+  font-size: clamp(2rem, 9.4vw, 3.7rem);
+  line-height: 1.15;
+  background: linear-gradient(90deg, #E0303B 10%, #C92A5B 50%, #E5484F);
+  background-clip: text;
+  color: transparent;
+}
+.lugar { font: 400 clamp(1rem, 4.6vw, 1.35rem)/1.5 var(--titulo); }
+h2 { margin: 2.2rem 0 .5rem; color: var(--rojo); font: 400 clamp(1.05rem, 4.6vw, 1.4rem)/1.25 var(--titulo); }
+
+ul { padding: 0; list-style: none; }
+ul > li { display: grid; grid-template-columns: 2.4rem 1fr auto; align-items: center; gap: .2rem 1rem; padding: 1.2rem 0; }
+ul > li + li { border-top: 1px solid #34343D; }
+.simbolo { width: 2.4rem; fill: var(--naranja); }
+h3 { font-size: 1.35rem; line-height: 1.2; }
+.requisito, details { color: var(--suave); }
+.boton {
+  display: inline-grid;
+  place-items: center;
+  min-height: 3rem;
+  padding: .4rem 1.4rem;
+  border: 2px solid var(--oro);
+  border-radius: 8px;
+  color: var(--oro);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color .15s, color .15s;
+}
+.este .boton { background: var(--oro); color: #160A00; }
+a.boton:hover { border-color: #FFC566; background: #FFC566; color: #160A00; }
+.boton.pronto { border-color: #55555F; background: none; color: var(--suave); font-weight: 500; }
+:is(a, summary):focus-visible { outline: 3px solid #FFF; outline-offset: 3px; border-radius: 8px; }
+details { grid-column: 2 / -1; }
+summary { width: fit-content; padding: .5rem 0; color: #FFF; text-decoration: underline; text-underline-offset: .25em; cursor: pointer; }
+ol { display: grid; gap: .45rem; padding: .2rem 0 .4rem 1.3rem; }
+ol b { color: #FFF; }
+#iphone { margin: .6rem 0 1rem; padding-left: 1rem; border-left: 4px solid var(--naranja); }
+
+footer { display: flex; justify-content: flex-end; align-items: flex-end; gap: 1.5rem; margin-top: auto; padding-top: 5rem; }
+footer p { color: var(--suave); }
+footer img { width: 11.5rem; height: auto; }
+
+@media (max-width: 620px) {
+  main { --k: .6; padding: 4.8rem 1.1rem 1.4rem; }
+  .invasor, .invasor:nth-of-type(2) { width: 3.8rem; }
+  .invasor:nth-of-type(2) { left: 5.8rem; top: .4rem; }
+  .invasor:nth-of-type(3) { right: -1.2rem; bottom: 8.8rem; }
+  .invasor:nth-of-type(4) { display: none; }
+  li .boton { grid-column: 1 / -1; margin-top: .7rem; }
+  li details { grid-column: 1 / -1; }
+  footer img { width: 9rem; }
+}
